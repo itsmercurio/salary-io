@@ -8,7 +8,7 @@ const calc = requireCalculator("vivir-solo");
 export const metadata: Metadata = {
   title: calc.title,
   description:
-    "Calcula gastos totales, ahorro mensual y porcentaje de ahorro para valorar si puedes permitirte vivir solo en Madrid, Barcelona o Zaragoza.",
+    "Calcula gastos totales, ahorro mensual y porcentaje de ahorro para valorar si puedes permitirte vivir solo según región y ciudad.",
   alternates: {
     canonical: calculatorHref(calc.slug),
   },

@@ -10,9 +10,12 @@ import {
   savePersistedLivingAloneInputs,
 } from "@/lib/living-alone-persistence";
 import {
+  getCitiesByCountry,
+  getDefaultCountry,
   getDefaultLivingCity,
   getLivingCityById,
-  LIVING_CITIES_ORDERED,
+  LIVING_COUNTRIES,
+  type CountryKey,
 } from "@/lib/living-costs";
 import {
   computeLivingAloneScenario,
@@ -47,9 +50,11 @@ const riskSurface: Record<
 };
 
 export function LivingAloneCalculator() {
-  const initialCity = getDefaultLivingCity();
+  const initialCountry = getDefaultCountry();
+  const initialCity = getDefaultLivingCity(initialCountry.key);
 
   const [netSalaryRaw, setNetSalaryRaw] = useState("");
+  const [countryKey, setCountryKey] = useState<CountryKey>(initialCountry.key);
   const [cityId, setCityId] = useState(initialCity.id);
   const [monthlyExpensesRaw, setMonthlyExpensesRaw] = useState("");
   const [estimatedRentRaw, setEstimatedRentRaw] = useState(
@@ -67,6 +72,7 @@ export function LivingAloneCalculator() {
       const saved = loadPersistedLivingAloneInputs();
       if (saved) {
         setNetSalaryRaw(saved.netSalaryRaw);
+        setCountryKey(saved.countryKey);
         setCityId(saved.cityId);
         setMonthlyExpensesRaw(saved.monthlyExpensesRaw);
         setEstimatedRentRaw(saved.estimatedRentRaw);
@@ -83,14 +89,20 @@ export function LivingAloneCalculator() {
     if (!storageReady) return;
     savePersistedLivingAloneInputs({
       netSalaryRaw,
+      countryKey,
       cityId,
       monthlyExpensesRaw,
       estimatedRentRaw,
     });
-  }, [storageReady, netSalaryRaw, cityId, monthlyExpensesRaw, estimatedRentRaw]);
+  }, [storageReady, netSalaryRaw, countryKey, cityId, monthlyExpensesRaw, estimatedRentRaw]);
 
-  const selectedCity =
-    getLivingCityById(cityId) ?? getDefaultLivingCity();
+  const countryCities = useMemo(() => getCitiesByCountry(countryKey), [countryKey]);
+
+  const selectedCity = useMemo(() => {
+    const city = getLivingCityById(cityId);
+    if (city && city.countryKey === countryKey) return city;
+    return getDefaultLivingCity(countryKey);
+  }, [cityId, countryKey]);
 
   const parsed = useMemo(
     () => ({
@@ -123,12 +135,15 @@ export function LivingAloneCalculator() {
           <CardHeader className="mb-6">
             <CardTitle className="text-base">Datos</CardTitle>
             <CardDescription>
-              Ciudad y referencias salen de{" "}
+              País, ciudad y referencias salen de{" "}
               <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs dark:bg-zinc-900">
-                data/living-costs-by-city.json
+                data/cities.json
               </code>
               . El alquiler se rellena al cambiar la ciudad; puedes editarlo después.
             </CardDescription>
+            <p className="mt-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Datos aproximados basados en medias de mercado
+            </p>
           </CardHeader>
 
           <div className="space-y-5">
@@ -146,10 +161,35 @@ export function LivingAloneCalculator() {
             </div>
 
             <div>
+              <FieldLabel htmlFor="country">País</FieldLabel>
+              <select
+                id="country"
+                value={countryKey}
+                onChange={(e) => {
+                  const nextCountry = e.target.value as CountryKey;
+                  setCountryKey(nextCountry);
+                  const nextDefaultCity = getDefaultLivingCity(nextCountry);
+                  setCityId(nextDefaultCity.id);
+                  setEstimatedRentRaw(String(nextDefaultCity.defaults.averageRentEur));
+                }}
+                className={`${inputClass} appearance-none bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat pr-10`}
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2371717a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`,
+                }}
+              >
+                {LIVING_COUNTRIES.map((country) => (
+                  <option key={country.key} value={country.key}>
+                    {country.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
               <FieldLabel htmlFor="city">Ciudad</FieldLabel>
               <select
                 id="city"
-                value={cityId}
+                value={selectedCity.id}
                 onChange={(e) => {
                   const nextId = e.target.value;
                   setCityId(nextId);
@@ -163,7 +203,7 @@ export function LivingAloneCalculator() {
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2371717a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`,
                 }}
               >
-                {LIVING_CITIES_ORDERED.map((c) => (
+                {countryCities.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>
@@ -186,10 +226,8 @@ export function LivingAloneCalculator() {
                 Referencia coste de vida (sin alquiler) en {selectedCity.name}:{" "}
                 <span className="font-medium text-zinc-600 dark:text-zinc-300">
                   {formatEur(selectedCity.defaults.monthlyLivingCostExRentEur)}
-                </span>{" "}
-                (rango habitual{" "}
-                {selectedCity.referenceRanges.monthlyLivingCostExRentEur[0]}–
-                {selectedCity.referenceRanges.monthlyLivingCostExRentEur[1]} €).
+                </span>
+                .
               </p>
             </div>
 
@@ -205,9 +243,7 @@ export function LivingAloneCalculator() {
                 className={inputClass}
               />
               <p className="mt-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400">
-                Sugerido al elegir ciudad: {formatEur(selectedCity.defaults.averageRentEur)} · Rango
-                referencia {selectedCity.referenceRanges.averageRentEur[0]}–
-                {selectedCity.referenceRanges.averageRentEur[1]} €.
+                Sugerido al elegir ciudad: {formatEur(selectedCity.defaults.averageRentEur)}.
               </p>
             </div>
           </div>

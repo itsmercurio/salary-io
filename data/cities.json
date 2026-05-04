@@ -1,0 +1,86 @@
+{
+  "spain": {
+    "Madrid": { "rent": 1200, "costOfLiving": 700 },
+    "Barcelona": { "rent": 1300, "costOfLiving": 750 },
+    "Valencia": { "rent": 900, "costOfLiving": 650 },
+    "Sevilla": { "rent": 800, "costOfLiving": 600 },
+    "Zaragoza": { "rent": 700, "costOfLiving": 550 }
+  },
+  "mexico": {
+    "Ciudad de Mexico": { "rent": 800, "costOfLiving": 600 },
+    "Guadalajara": { "rent": 600, "costOfLiving": 500 },
+    "Monterrey": { "rent": 700, "costOfLiving": 550 },
+    "Puebla": { "rent": 500, "costOfLiving": 450 },
+    "Tijuana": { "rent": 650, "costOfLiving": 500 }
+  },
+  "argentina": {
+    "Buenos Aires": { "rent": 600, "costOfLiving": 500 },
+    "Cordoba": { "rent": 450, "costOfLiving": 400 },
+    "Rosario": { "rent": 500, "costOfLiving": 420 },
+    "Mendoza": { "rent": 480, "costOfLiving": 400 },
+    "La Plata": { "rent": 450, "costOfLiving": 380 }
+  },
+  "colombia": {
+    "Bogota": { "rent": 500, "costOfLiving": 450 },
+    "Medellin": { "rent": 550, "costOfLiving": 450 },
+    "Cali": { "rent": 400, "costOfLiving": 350 },
+    "Barranquilla": { "rent": 420, "costOfLiving": 360 },
+    "Cartagena": { "rent": 600, "costOfLiving": 500 }
+  },
+  "chile": {
+    "Santiago": { "rent": 700, "costOfLiving": 600 },
+    "Valparaiso": { "rent": 550, "costOfLiving": 500 },
+    "Concepcion": { "rent": 500, "costOfLiving": 450 },
+    "La Serena": { "rent": 520, "costOfLiving": 450 },
+    "Antofagasta": { "rent": 650, "costOfLiving": 550 }
+  },
+  "peru": {
+    "Lima": { "rent": 550, "costOfLiving": 500 },
+    "Arequipa": { "rent": 400, "costOfLiving": 380 },
+    "Trujillo": { "rent": 380, "costOfLiving": 350 },
+    "Cusco": { "rent": 420, "costOfLiving": 370 },
+    "Piura": { "rent": 350, "costOfLiving": 320 }
+  },
+  "brazil": {
+    "Sao Paulo": { "rent": 900, "costOfLiving": 700 },
+    "Rio de Janeiro": { "rent": 850, "costOfLiving": 680 },
+    "Brasilia": { "rent": 800, "costOfLiving": 650 },
+    "Salvador": { "rent": 600, "costOfLiving": 500 },
+    "Fortaleza": { "rent": 550, "costOfLiving": 480 }
+  },
+  "ecuador": {
+    "Quito": { "rent": 500, "costOfLiving": 450 },
+    "Guayaquil": { "rent": 550, "costOfLiving": 500 },
+    "Cuenca": { "rent": 450, "costOfLiving": 400 },
+    "Loja": { "rent": 400, "costOfLiving": 350 },
+    "Ambato": { "rent": 380, "costOfLiving": 330 }
+  },
+  "uruguay": {
+    "Montevideo": { "rent": 800, "costOfLiving": 650 },
+    "Punta del Este": { "rent": 900, "costOfLiving": 700 },
+    "Salto": { "rent": 500, "costOfLiving": 450 },
+    "Paysandu": { "rent": 480, "costOfLiving": 420 },
+    "Maldonado": { "rent": 700, "costOfLiving": 600 }
+  },
+  "paraguay": {
+    "Asuncion": { "rent": 450, "costOfLiving": 400 },
+    "Ciudad del Este": { "rent": 400, "costOfLiving": 350 },
+    "San Lorenzo": { "rent": 380, "costOfLiving": 330 },
+    "Encarnacion": { "rent": 350, "costOfLiving": 300 },
+    "Luque": { "rent": 360, "costOfLiving": 310 }
+  },
+  "dominican_republic": {
+    "Santo Domingo": { "rent": 600, "costOfLiving": 500 },
+    "Santiago": { "rent": 500, "costOfLiving": 450 },
+    "La Romana": { "rent": 550, "costOfLiving": 480 },
+    "San Pedro de Macoris": { "rent": 450, "costOfLiving": 400 },
+    "Puerto Plata": { "rent": 500, "costOfLiving": 450 }
+  },
+  "costa_rica": {
+    "San Jose": { "rent": 700, "costOfLiving": 600 },
+    "Alajuela": { "rent": 600, "costOfLiving": 500 },
+    "Cartago": { "rent": 550, "costOfLiving": 480 },
+    "Heredia": { "rent": 650, "costOfLiving": 550 },
+    "Limon": { "rent": 500, "costOfLiving": 450 }
+  }
+}

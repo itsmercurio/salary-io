@@ -10,7 +10,7 @@ export const LIVING_ALONE_THRESHOLDS = {
 
 export type LivingAloneInput = {
   netMonthlySalary: number;
-  /** Identificador estable (`data/living-costs-by-city.json` → `cities[].id`). */
+  /** Identificador estable (`data/cities.json` con región + ciudad). */
   cityId: string;
   monthlyExpenses: number;
   estimatedRent: number;

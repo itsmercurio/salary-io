@@ -1,9 +1,15 @@
-import { getDefaultLivingCity, getLivingCityById } from "@/lib/living-costs";
+import {
+  getDefaultLivingCity,
+  getDefaultCountry,
+  getLivingCityById,
+  type CountryKey,
+} from "@/lib/living-costs";
 
-const STORAGE_KEY = "salary-io.living-alone.inputs.v1";
+const STORAGE_KEY = "salary-io.living-alone.inputs.v2";
 
 export type PersistedLivingAloneInputs = {
   netSalaryRaw: string;
+  countryKey: CountryKey;
   cityId: string;
   monthlyExpensesRaw: string;
   estimatedRentRaw: string;
@@ -33,13 +39,26 @@ export function loadPersistedLivingAloneInputs(): PersistedLivingAloneInputs | n
     const monthlyExpensesRaw = readStringField(parsed, "monthlyExpensesRaw");
     const estimatedRentRaw = readStringField(parsed, "estimatedRentRaw");
 
+    const fallbackCountry = getDefaultCountry().key;
+
+    let countryKey = readStringField(parsed, "countryKey");
+    if (!countryKey) {
+      // Compatibilidad con v2 (regionKey)
+      countryKey = readStringField(parsed, "regionKey");
+    }
+    if (!countryKey) {
+      countryKey = fallbackCountry;
+    }
+
     let cityId = readStringField(parsed, "cityId");
-    if (!getLivingCityById(cityId)) {
-      cityId = getDefaultLivingCity().id;
+    const city = getLivingCityById(cityId);
+    if (!city || city.countryKey !== countryKey) {
+      cityId = getDefaultLivingCity(countryKey).id;
     }
 
     return {
       netSalaryRaw,
+      countryKey,
       cityId,
       monthlyExpensesRaw,
       estimatedRentRaw,
