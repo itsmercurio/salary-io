@@ -2,6 +2,7 @@
   "name": "salary-io",
   "version": "0.1.0",
   "private": true,
+  "description": "Salary.io — aplicación Next.js (App Router, TypeScript, Tailwind).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,8 +11,10 @@
   },
   "dependencies": {
     "next": "16.2.4",
+    "next-themes": "^0.4.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "recharts": "^3.8.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

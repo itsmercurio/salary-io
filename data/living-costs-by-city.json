@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "currency": "EUR",
+    "note": "Estimaciones orientativas para España. Los valores por defecto son coherentes con rangos de mercado habituales y están pensados como punto de partida editable por el usuario."
+  },
+  "cities": [
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "referenceRanges": {
+        "averageRentEur": [1100, 1300],
+        "monthlyLivingCostExRentEur": [600, 800]
+      },
+      "defaults": {
+        "averageRentEur": 1200,
+        "monthlyLivingCostExRentEur": 700
+      }
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "referenceRanges": {
+        "averageRentEur": [1000, 1200],
+        "monthlyLivingCostExRentEur": [600, 750]
+      },
+      "defaults": {
+        "averageRentEur": 1100,
+        "monthlyLivingCostExRentEur": 675
+      }
+    },
+    {
+      "id": "zaragoza",
+      "name": "Zaragoza",
+      "referenceRanges": {
+        "averageRentEur": [600, 800],
+        "monthlyLivingCostExRentEur": [500, 650]
+      },
+      "defaults": {
+        "averageRentEur": 700,
+        "monthlyLivingCostExRentEur": 575
+      }
+    }
+  ]
+}
